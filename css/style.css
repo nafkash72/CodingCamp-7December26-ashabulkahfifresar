@@ -1,0 +1,711 @@
+/* Expense & Budget Visualizer — styles */
+
+:root {
+  /* Background levels */
+  --bg-base:     #0f172a;
+  --bg-surface:  #1e293b;
+  --bg-elevated: #334155;
+
+  /* Accent colours */
+  --accent-primary:   #6366f1;
+  --accent-secondary: #8b5cf6;
+  --accent-success:   #22c55e;
+  --accent-danger:    #ef4444;
+  --accent-info:      #3b82f6;
+
+  /* Category colours */
+  --category-food:      #f97316;
+  --category-transport: #3b82f6;
+  --category-fun:       #a855f7;
+
+  /* Text levels */
+  --text-primary:   #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+
+  /* Border colours */
+  --border-default: #334155;
+  --border-focus:   #6366f1;
+  --border-error:   #ef4444;
+
+  /* Radius tokens */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-full: 9999px;
+
+  /* Transition duration */
+  --transition: 200ms ease;
+}
+
+/* ── CSS Reset ───────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Base Body ───────────────────────────────────────────────────────────── */
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ── Layout Wrapper ──────────────────────────────────────────────────────── */
+.app-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ── App Header ──────────────────────────────────────────────────────────── */
+.app-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 0;
+}
+
+/* ── Header Brand ────────────────────────────────────────────────────────── */
+.header-brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.header-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.header-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.1rem;
+}
+
+/* ── Header Date Badge ───────────────────────────────────────────────────── */
+#header-date {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  padding: 0.3rem 0.85rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ── Balance Row ─────────────────────────────────────────────────────────── */
+.balance-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+/* ── Balance Card ────────────────────────────────────────────────────────── */
+.balance-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  transition: border-color var(--transition);
+}
+
+.balance-card:hover {
+  border-color: var(--accent-primary);
+}
+
+/* ── Balance Icon ────────────────────────────────────────────────────────── */
+.balance-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* First card (Total Balance) — green tint */
+.balance-card:nth-child(1) .balance-icon {
+  background-color: rgba(34, 197, 94, 0.15);
+  color: var(--accent-success);
+}
+
+/* Second card (Total Spent) — red/orange tint */
+.balance-card:nth-child(2) .balance-icon {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: var(--accent-danger);
+}
+
+/* Third card (Items) — blue/purple tint */
+.balance-card:nth-child(3) .balance-icon {
+  background-color: rgba(99, 102, 241, 0.15);
+  color: var(--accent-primary);
+}
+
+/* ── Balance Info ────────────────────────────────────────────────────────── */
+.balance-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.balance-info .label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.balance-info .amount {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-success);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Spent card amount — red */
+.balance-card:nth-child(2) .balance-info .amount {
+  color: var(--accent-danger);
+}
+
+/* Items card amount — primary text colour */
+.balance-card:nth-child(3) .balance-info .amount {
+  color: var(--text-primary);
+}
+
+.balance-info .sub {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 0.1rem;
+}
+
+/* ── Main Grid ───────────────────────────────────────────────────────────── */
+.main-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* ── Right Column ────────────────────────────────────────────────────────── */
+.right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ── Card ────────────────────────────────────────────────────────────────── */
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+
+/* ── Card Title ──────────────────────────────────────────────────────────── */
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+}
+
+/* ── Form Group ──────────────────────────────────────────────────────────── */
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.02em;
+}
+
+/* ── Form Controls (input + select) ─────────────────────────────────────── */
+.form-control {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-family: inherit;
+  line-height: 1.5;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+}
+
+.form-control:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+  outline: none;
+}
+
+/* ── Error state on input / select ──────────────────────────────────────── */
+.form-control.error {
+  border-color: var(--border-error);
+}
+
+.form-control.error:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+}
+
+/* ── Error message span ──────────────────────────────────────────────────── */
+.error-msg {
+  display: none;
+  font-size: 0.75rem;
+  color: var(--accent-danger);
+  margin-top: 0.3rem;
+}
+
+.form-group.has-error .error-msg {
+  display: block;
+}
+
+/* ── Select wrapper (custom arrow) ──────────────────────────────────────── */
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper select.form-control {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.5rem; /* room for the arrow */
+  cursor: pointer;
+}
+
+.select-wrapper::after {
+  content: '';
+  position: absolute;
+  right: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--text-muted);
+  pointer-events: none;
+  transition: border-top-color var(--transition);
+}
+
+.select-wrapper:focus-within::after {
+  border-top-color: var(--accent-primary);
+}
+
+/* ── Add Expense button ──────────────────────────────────────────────────── */
+.btn-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  margin-top: 0.5rem;
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-family: inherit;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform var(--transition), filter var(--transition);
+}
+
+.btn-add:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.btn-add:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+
+.btn-add:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+/* ── Transaction List ────────────────────────────────────────────────────── */
+#transaction-list {
+  max-height: 420px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-default) transparent;
+}
+
+#transaction-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+#transaction-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#transaction-list::-webkit-scrollbar-thumb {
+  background-color: var(--border-default);
+  border-radius: var(--radius-full);
+}
+
+#transaction-list::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent-primary);
+}
+
+/* ── slideIn keyframe ────────────────────────────────────────────────────── */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Transaction Item ────────────────────────────────────────────────────── */
+.transaction-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.25rem;
+  border-bottom: 1px solid var(--border-default);
+  animation: slideIn 220ms ease both;
+  transition: background-color var(--transition);
+  border-radius: var(--radius-sm);
+}
+
+.transaction-item:last-child {
+  border-bottom: none;
+}
+
+.transaction-item:hover {
+  background-color: var(--bg-elevated);
+}
+
+/* ── Category Dot ────────────────────────────────────────────────────────── */
+.category-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.category-dot.food {
+  background-color: var(--category-food);
+}
+
+.category-dot.transport {
+  background-color: var(--category-transport);
+}
+
+.category-dot.fun {
+  background-color: var(--category-fun);
+}
+
+/* ── Item Info ───────────────────────────────────────────────────────────── */
+.item-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0;
+  gap: 0.15rem;
+}
+
+.item-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ── Item Amount ─────────────────────────────────────────────────────────── */
+.item-amount {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-danger);
+  white-space: nowrap;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ── Delete Button ───────────────────────────────────────────────────────── */
+.btn-delete {
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.25rem;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background-color var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-delete:hover {
+  color: var(--accent-danger);
+  background-color: rgba(239, 68, 68, 0.12);
+}
+
+.btn-delete:focus-visible {
+  outline: 2px solid var(--accent-danger);
+  outline-offset: 2px;
+}
+
+/* ── Empty State ─────────────────────────────────────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 2.5rem 1rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.empty-state .empty-icon {
+  font-size: 2rem;
+  line-height: 1;
+  opacity: 0.6;
+}
+
+.empty-state p {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* ── Chart Row ───────────────────────────────────────────────────────────── */
+.chart-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  align-items: start;
+  gap: 1rem;
+}
+
+/* ── Chart Container ─────────────────────────────────────────────────────── */
+.chart-container,
+#chart-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.chart-container canvas,
+#chart-wrapper canvas {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* ── Chart No-Data Placeholder ───────────────────────────────────────────── */
+#chart-no-data {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ── Legend ──────────────────────────────────────────────────────────────── */
+.legend {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+  grid-column: 2;
+  grid-row: 1;
+  padding-left: 0.5rem;
+}
+
+/* ── Legend Item ─────────────────────────────────────────────────────────── */
+.legend-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+/* ── Legend Dot ──────────────────────────────────────────────────────────── */
+.legend-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot.food {
+  background-color: var(--category-food);
+}
+
+.legend-dot.transport {
+  background-color: var(--category-transport);
+}
+
+.legend-dot.fun {
+  background-color: var(--category-fun);
+}
+
+/* ── Legend Value ────────────────────────────────────────────────────────── */
+.legend-value {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* ── Legend Percentage ───────────────────────────────────────────────────── */
+.legend-pct {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  min-width: 2.5rem;
+  text-align: right;
+}
+
+/* ── Toast Container ─────────────────────────────────────────────────────── */
+#toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+/* ── Toast Base ──────────────────────────────────────────────────────────── */
+.toast {
+  min-width: 220px;
+  max-width: 320px;
+  padding: 0.75rem 1.1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  cursor: default;
+  pointer-events: auto;
+  animation: toastIn 0.3s ease forwards;
+}
+
+/* ── Toast Type Variants ─────────────────────────────────────────────────── */
+.toast.success {
+  background-color: var(--accent-success);
+}
+
+.toast.error {
+  background-color: var(--accent-danger);
+}
+
+.toast.info {
+  background-color: var(--accent-info);
+}
+
+/* ── Toast Keyframe Animations ───────────────────────────────────────────── */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* ── Responsive: 860 px and below ───────────────────────────────────────── */
+@media (max-width: 860px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Responsive: 600 px and below ───────────────────────────────────────── */
+@media (max-width: 600px) {
+  .balance-row {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-row {
+    grid-template-columns: 1fr;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}

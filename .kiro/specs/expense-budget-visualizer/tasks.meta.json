@@ -1,0 +1,379 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Set up project file structure": [
+      {
+        "executionId": "c52f5a25-cfa3-4479-82ae-2c18f698e52c",
+        "chatSessionId": "sess_22b47ba8-cc9f-443c-a6a5-80f5c617df4b",
+        "timestamp": 1797047984693
+      },
+      {
+        "executionId": "c52f5a25-cfa3-4479-82ae-2c18f698e52c",
+        "chatSessionId": "sess_22b47ba8-cc9f-443c-a6a5-80f5c617df4b",
+        "timestamp": 1797048028833
+      }
+    ],
+    "1.1. Create `index.html` with HTML5 boilerplate, `<meta charset>`, viewport meta, `<title>`, Chart.js 4.x CDN `<script>` tag, and links to `css/style.css` and `js/app.js`": [
+      {
+        "executionId": "ee0e7753-df21-416f-9b8a-87e8cf07bd8b",
+        "chatSessionId": "sess_57d79cf3-c5e4-4cb7-ae54-b3d4db6a86d2",
+        "timestamp": 1797048062791
+      },
+      {
+        "executionId": "ee0e7753-df21-416f-9b8a-87e8cf07bd8b",
+        "chatSessionId": "sess_57d79cf3-c5e4-4cb7-ae54-b3d4db6a86d2",
+        "timestamp": 1797048095427
+      }
+    ],
+    "1.2. Create `css/style.css` as an empty file with a header comment and `js/app.js` as an empty file with a header comment; confirm the folder contains exactly one CSS file and one JS file": [
+      {
+        "executionId": "7658cfd3-2a97-424d-8254-acd8ab02ed71",
+        "chatSessionId": "sess_be3439fe-dc7e-4840-aa54-986a3747801c",
+        "timestamp": 1797048116794
+      },
+      {
+        "executionId": "7658cfd3-2a97-424d-8254-acd8ab02ed71",
+        "chatSessionId": "sess_be3439fe-dc7e-4840-aa54-986a3747801c",
+        "timestamp": 1797048158206
+      }
+    ],
+    "2.1. Add `.app-header` with `.header-brand` (icon + title + subtitle) and `#header-date` span": [
+      {
+        "executionId": "6d6a74c4-1e8b-43ee-bd54-5eff98604800",
+        "chatSessionId": "sess_d39b952d-7823-4496-9815-82853b8239de",
+        "timestamp": 1797048179914
+      },
+      {
+        "executionId": "6d6a74c4-1e8b-43ee-bd54-5eff98604800",
+        "chatSessionId": "sess_d39b952d-7823-4496-9815-82853b8239de",
+        "timestamp": 1797048213863
+      }
+    ],
+    "2.2. Add `.balance-row` with three `.balance-card` elements containing `#total-balance`, `#total-spent`, `#total-items`, and `#total-count`": [
+      {
+        "executionId": "edf1d782-3844-4a5c-b05b-9729ba9e3b13",
+        "chatSessionId": "sess_94c78236-9bfa-4f19-bf35-71e21e063794",
+        "timestamp": 1797048259512
+      },
+      {
+        "executionId": "edf1d782-3844-4a5c-b05b-9729ba9e3b13",
+        "chatSessionId": "sess_94c78236-9bfa-4f19-bf35-71e21e063794",
+        "timestamp": 1797048294309
+      }
+    ],
+    "2.3. Add two-column `.main-grid` with left column for the Input Form card and right column `.right-col` for the Transaction List card and Chart card": [
+      {
+        "executionId": "1dc1050f-815a-4591-bed9-4ea70b7085b2",
+        "chatSessionId": "sess_7c3ef1b1-b0cd-479c-b135-34677be414eb",
+        "timestamp": 1797048307232
+      },
+      {
+        "executionId": "1dc1050f-815a-4591-bed9-4ea70b7085b2",
+        "chatSessionId": "sess_7c3ef1b1-b0cd-479c-b135-34677be414eb",
+        "timestamp": 1797048348835
+      }
+    ],
+    "2.4. Inside the Input Form card add `<form id=\"transaction-form\">` with `#input-name` (text), `#input-amount` (number), `#input-category` (select: Food / Transport / Fun), each in `.form-group` with `<label>`, `.form-control`, and `.error-msg` span; add `.btn-add` submit button": [
+      {
+        "executionId": "22919a62-d8bc-4819-a8ab-289c436f0b72",
+        "chatSessionId": "sess_efc53b6e-dfde-4c79-a21b-95fa1dde58d6",
+        "timestamp": 1797048369475
+      },
+      {
+        "executionId": "22919a62-d8bc-4819-a8ab-289c436f0b72",
+        "chatSessionId": "sess_efc53b6e-dfde-4c79-a21b-95fa1dde58d6",
+        "timestamp": 1797048416487
+      }
+    ],
+    "2.5. Inside the Transaction List card add `.list-header` with `#list-count` badge and `#transaction-list` div with `role=\"list\"`": [
+      {
+        "executionId": "a5e12a97-3f35-4a47-a955-9e7a1ed1fc38",
+        "chatSessionId": "sess_2281f217-7c27-45dc-b29d-18d8e5d25af1",
+        "timestamp": 1797048434960
+      },
+      {
+        "executionId": "a5e12a97-3f35-4a47-a955-9e7a1ed1fc38",
+        "chatSessionId": "sess_2281f217-7c27-45dc-b29d-18d8e5d25af1",
+        "timestamp": 1797048464871
+      }
+    ],
+    "2.6. Inside the Chart card add `.chart-row` containing `#chart-wrapper` with `<canvas id=\"expense-chart\">`, `#chart-no-data` placeholder div, and `#chart-legend` div": [
+      {
+        "executionId": "3c508425-bd37-4abe-8728-72b953b85945",
+        "chatSessionId": "sess_35cc94f2-4cd6-405c-9a79-c8117558de69",
+        "timestamp": 1797048484150
+      },
+      {
+        "executionId": "3c508425-bd37-4abe-8728-72b953b85945",
+        "chatSessionId": "sess_35cc94f2-4cd6-405c-9a79-c8117558de69",
+        "timestamp": 1797048513194
+      }
+    ],
+    "2.7. Add `#toast-container` as a fixed-position sibling at the bottom of `<body>`": [
+      {
+        "executionId": "5bfb29b2-9739-4978-a3a2-912f8314fb22",
+        "chatSessionId": "sess_1d1f169b-10a0-443b-9592-43c0c36e3c78",
+        "timestamp": 1797048526549
+      },
+      {
+        "executionId": "5bfb29b2-9739-4978-a3a2-912f8314fb22",
+        "chatSessionId": "sess_1d1f169b-10a0-443b-9592-43c0c36e3c78",
+        "timestamp": 1797048587041
+      }
+    ],
+    "2. Build the semantic HTML structure in `index.html`": [
+      {
+        "executionId": "5bfb29b2-9739-4978-a3a2-912f8314fb22",
+        "chatSessionId": "sess_1d1f169b-10a0-443b-9592-43c0c36e3c78",
+        "timestamp": 1797048587145
+      }
+    ],
+    "3.1. Define CSS custom properties on `:root`: background levels, accent colours, category colours (`--category-food: #f97316`, `--category-transport: #3b82f6`, `--category-fun: #a855f7`), text levels, border colours, radius tokens, and transition duration": [
+      {
+        "executionId": "1e16b179-1cd2-4cfa-9a22-6e87e34cf96b",
+        "chatSessionId": "sess_c837a6c7-beba-4828-849c-554207d8a095",
+        "timestamp": 1797048600730
+      },
+      {
+        "executionId": "1e16b179-1cd2-4cfa-9a22-6e87e34cf96b",
+        "chatSessionId": "sess_c837a6c7-beba-4828-849c-554207d8a095",
+        "timestamp": 1797048630123
+      }
+    ],
+    "3.2. Apply CSS reset (`box-sizing: border-box`, margin/padding zero) and base body styles: dark background, primary text colour, system font stack": [
+      {
+        "executionId": "e466e5aa-b0f8-43e0-b22f-0a247547ecbd",
+        "chatSessionId": "sess_830fa7a3-6e0f-48e1-a4d5-22fa2d05ee4d",
+        "timestamp": 1797048642311
+      },
+      {
+        "executionId": "e466e5aa-b0f8-43e0-b22f-0a247547ecbd",
+        "chatSessionId": "sess_830fa7a3-6e0f-48e1-a4d5-22fa2d05ee4d",
+        "timestamp": 1797048678044
+      }
+    ],
+    "3.3. Style `.app-wrapper` (max-width 1100 px, centred), `.app-header` (flex row, space-between), `.header-brand`, and `#header-date`": [
+      {
+        "executionId": "b9ba0fa2-0229-4472-810d-14ee7cacb011",
+        "chatSessionId": "sess_501c52d7-09f2-4d70-8bb2-9865fbb3d869",
+        "timestamp": 1797048693581
+      },
+      {
+        "executionId": "b9ba0fa2-0229-4472-810d-14ee7cacb011",
+        "chatSessionId": "sess_501c52d7-09f2-4d70-8bb2-9865fbb3d869",
+        "timestamp": 1797048727120
+      }
+    ],
+    "3.4. Style `.balance-row` as a 3-column CSS Grid with `.balance-card`, `.balance-icon` colour variants, and `.balance-info` (label, `.amount` colour variants, `.sub` text)": [
+      {
+        "executionId": "09b5099c-d7ba-415f-aab0-f62c4e0c173a",
+        "chatSessionId": "sess_1246433f-457a-428c-bd28-30676eca1665",
+        "timestamp": 1797048740344
+      },
+      {
+        "executionId": "09b5099c-d7ba-415f-aab0-f62c4e0c173a",
+        "chatSessionId": "sess_1246433f-457a-428c-bd28-30676eca1665",
+        "timestamp": 1797048786397
+      }
+    ],
+    "3.5. Style `.main-grid` as a 2-column CSS Grid (`380px 1fr`) and `.right-col` as a flex column; add `.card` base styles (background, border, border-radius, padding)": [
+      {
+        "executionId": "2496cc04-6afb-404c-baa9-19c8954c40c7",
+        "chatSessionId": "sess_8add8d8d-cf3c-4b7f-ae19-b5137eb952e5",
+        "timestamp": 1797048801455
+      },
+      {
+        "executionId": "2496cc04-6afb-404c-baa9-19c8954c40c7",
+        "chatSessionId": "sess_8add8d8d-cf3c-4b7f-ae19-b5137eb952e5",
+        "timestamp": 1797048827982
+      }
+    ],
+    "3.6. Style the Input Form: `.form-group` spacing, `input`/`select` base with focus ring, `.error` border state, `.error-msg` (hidden by default, shown via `.has-error`), `.select-wrapper` custom arrow, `.btn-add` gradient button with hover/active transforms": [
+      {
+        "executionId": "cbbc0fc4-917b-4e6a-b758-02bef7a9e4ab",
+        "chatSessionId": "sess_0f39cbce-335b-45c2-8916-77b1e7040bfb",
+        "timestamp": 1797048846292
+      },
+      {
+        "executionId": "cbbc0fc4-917b-4e6a-b758-02bef7a9e4ab",
+        "chatSessionId": "sess_0f39cbce-335b-45c2-8916-77b1e7040bfb",
+        "timestamp": 1797048891941
+      }
+    ],
+    "3.7. Style `.transaction-list` (max-height, `overflow-y: auto`, custom scrollbar), `.transaction-item` with `slideIn` keyframe, `.category-dot` colour variants, `.item-info`, `.item-amount`, `.btn-delete` hover-red state, `.empty-state`": [
+      {
+        "executionId": "74000b2c-2621-4bde-a68b-ed466eb7f1c7",
+        "chatSessionId": "sess_974f9280-6736-4160-9e80-f08985695bac",
+        "timestamp": 1797048908550
+      },
+      {
+        "executionId": "74000b2c-2621-4bde-a68b-ed466eb7f1c7",
+        "chatSessionId": "sess_974f9280-6736-4160-9e80-f08985695bac",
+        "timestamp": 1797048944094
+      }
+    ],
+    "3.8. Style the chart section: `.chart-row` 2-column inner grid, `.chart-container` (flex centre, 200 px height), `#chart-no-data`, `.legend`, `.legend-item`, `.legend-dot` colour variants, `.legend-value`, `.legend-pct`": [
+      {
+        "executionId": "d6f794a1-4ce3-4d41-beeb-e0694ba4ab96",
+        "chatSessionId": "sess_cf685919-7c7d-4731-bf5d-7588b3e37a1c",
+        "timestamp": 1797048958759
+      },
+      {
+        "executionId": "d6f794a1-4ce3-4d41-beeb-e0694ba4ab96",
+        "chatSessionId": "sess_cf685919-7c7d-4731-bf5d-7588b3e37a1c",
+        "timestamp": 1797048996326
+      }
+    ],
+    "3.9. Style `.toast-container` (fixed bottom-right), `.toast` base and type variants (`success`, `error`, `info`) with `toastIn`/`toastOut` keyframe animations": [
+      {
+        "executionId": "47c021ec-93bf-4291-9611-8494fb70e6fd",
+        "chatSessionId": "sess_bc0e393d-b48e-485f-bc8d-b21250210124",
+        "timestamp": 1797049010742
+      },
+      {
+        "executionId": "47c021ec-93bf-4291-9611-8494fb70e6fd",
+        "chatSessionId": "sess_bc0e393d-b48e-485f-bc8d-b21250210124",
+        "timestamp": 1797049037662
+      }
+    ],
+    "3.10. Add responsive media queries: collapse `.main-grid` to 1 column at ≤ 860 px; collapse `.balance-row`, `.chart-row`, and `.app-header` to 1 column at ≤ 600 px": [
+      {
+        "executionId": "9cf7521a-c85a-4b38-91a8-73cffb8d1730",
+        "chatSessionId": "sess_2700a7be-1065-4d49-b8fb-aa778af97b1b",
+        "timestamp": 1797049050793
+      },
+      {
+        "executionId": "9cf7521a-c85a-4b38-91a8-73cffb8d1730",
+        "chatSessionId": "sess_2700a7be-1065-4d49-b8fb-aa778af97b1b",
+        "timestamp": 1797049080896
+      }
+    ],
+    "3. Implement CSS theme and layout in `css/style.css`": [
+      {
+        "executionId": "9cf7521a-c85a-4b38-91a8-73cffb8d1730",
+        "chatSessionId": "sess_2700a7be-1065-4d49-b8fb-aa778af97b1b",
+        "timestamp": 1797049080989
+      }
+    ],
+    "4.1. Declare module-level constants: `STORAGE_KEY`, frozen `CATEGORIES` object (Food / Transport / Fun with `color`, `icon`, `cssClass`); declare `let transactions = []` and `let chartInstance = null`": [
+      {
+        "executionId": "bda812dd-4ef0-45d7-b3f1-79d0b962a5f6",
+        "chatSessionId": "sess_ea003fa3-6b2d-4801-bf32-2d3073eba925",
+        "timestamp": 1797049099215
+      },
+      {
+        "executionId": "bda812dd-4ef0-45d7-b3f1-79d0b962a5f6",
+        "chatSessionId": "sess_ea003fa3-6b2d-4801-bf32-2d3073eba925",
+        "timestamp": 1797049139254
+      }
+    ],
+    "4.2. Implement utility functions: `uid()`, `formatCurrency(amount)`, `relativeDate(isoString)`, `escapeHTML(str)`, `showToast(message, type)`": [
+      {
+        "executionId": "e63294c6-deec-4f37-b931-11bb267784b1",
+        "chatSessionId": "sess_3f994c57-264a-4660-b1a8-9c31fecef799",
+        "timestamp": 1797049157093
+      },
+      {
+        "executionId": "e63294c6-deec-4f37-b931-11bb267784b1",
+        "chatSessionId": "sess_3f994c57-264a-4660-b1a8-9c31fecef799",
+        "timestamp": 1797049204694
+      }
+    ],
+    "4.3. Implement `loadFromStorage()`: reads `STORAGE_KEY`, wraps `JSON.parse` in try/catch, validates result is an array, returns `[]` and logs `console.warn` on any error": [
+      {
+        "executionId": "102439e9-7c16-4ccf-9908-af02779c608d",
+        "chatSessionId": "sess_b31ac116-e243-47bb-b2a8-ed87a62e4826",
+        "timestamp": 1797049218006
+      },
+      {
+        "executionId": "102439e9-7c16-4ccf-9908-af02779c608d",
+        "chatSessionId": "sess_b31ac116-e243-47bb-b2a8-ed87a62e4826",
+        "timestamp": 1797049260110
+      }
+    ],
+    "4.4. Implement `saveToStorage()`: serialises `transactions` with `JSON.stringify`, wraps `localStorage.setItem` in try/catch, logs `console.warn` on failure": [
+      {
+        "executionId": "b4766024-8353-46b0-b5fe-f2c8b5abe51d",
+        "chatSessionId": "sess_a7c3de1a-bda6-4252-9d0b-5b92e4801b94",
+        "timestamp": 1797049274815
+      },
+      {
+        "executionId": "b4766024-8353-46b0-b5fe-f2c8b5abe51d",
+        "chatSessionId": "sess_a7c3de1a-bda6-4252-9d0b-5b92e4801b94",
+        "timestamp": 1797049306726
+      }
+    ],
+    "4.5. Implement `computeCategoryTotals(transactions)`: pure function that reduces the array into `{ Food: 0, Transport: 0, Fun: 0 }` by summing `amount` per `category`": [
+      {
+        "executionId": "c374ff78-feac-45ca-b917-db79806a21b7",
+        "chatSessionId": "sess_2bb4283b-db75-4b38-8c81-523fa36c56f0",
+        "timestamp": 1797049319041
+      },
+      {
+        "executionId": "c374ff78-feac-45ca-b917-db79806a21b7",
+        "chatSessionId": "sess_2bb4283b-db75-4b38-8c81-523fa36c56f0",
+        "timestamp": 1797049350334
+      }
+    ],
+    "4.6. Implement `clearErrors()` and `setError(input, message)`; implement `validateForm()` that reads and trims field values, calls the error helpers, and returns `true` only when all three fields pass": [
+      {
+        "executionId": "2f735580-3f6d-4883-81fb-db32faeeee44",
+        "chatSessionId": "sess_a5bf4673-00d0-4859-a911-ea032786439f",
+        "timestamp": 1797049370222
+      },
+      {
+        "executionId": "2f735580-3f6d-4883-81fb-db32faeeee44",
+        "chatSessionId": "sess_a5bf4673-00d0-4859-a911-ea032786439f",
+        "timestamp": 1797049420295
+      }
+    ],
+    "4.7. Implement `addTransaction(name, amount, category)`: construct a Transaction object with `uid()`, trimmed name, `Math.round(Number(amount))`, category, and `new Date().toISOString()`; `unshift` onto `transactions`; call `saveToStorage()`": [
+      {
+        "executionId": "a01ae8f1-a21b-4697-b4fd-2ca5b0a4dc86",
+        "chatSessionId": "sess_add33431-ea66-46f7-8fa9-2cdab22f3919",
+        "timestamp": 1797049439169
+      },
+      {
+        "executionId": "a01ae8f1-a21b-4697-b4fd-2ca5b0a4dc86",
+        "chatSessionId": "sess_add33431-ea66-46f7-8fa9-2cdab22f3919",
+        "timestamp": 1797049472881
+      }
+    ],
+    "4.8. Implement `deleteTransaction(id)`: filter `transactions` to remove the matching id; call `saveToStorage()`": [
+      {
+        "executionId": "abd9e618-30e5-4882-aca7-d3bfb5132a85",
+        "chatSessionId": "sess_e86ae565-4525-4d99-8486-e066d1006f89",
+        "timestamp": 1797049489028
+      },
+      {
+        "executionId": "abd9e618-30e5-4882-aca7-d3bfb5132a85",
+        "chatSessionId": "sess_e86ae565-4525-4d99-8486-e066d1006f89",
+        "timestamp": 1797049516968
+      }
+    ],
+    "4.9. Implement `renderBalance()`: compute sum of all `transaction.amount` values; update `#total-balance`, `#total-spent`, `#total-items`, and `#total-count` using `formatCurrency` and item count": [
+      {
+        "executionId": "2ad8009e-5310-4dde-aec8-11aca59c5749",
+        "chatSessionId": "sess_b75780e9-ef88-4085-992b-1c9aaae7747b",
+        "timestamp": 1797049531302
+      },
+      {
+        "executionId": "2ad8009e-5310-4dde-aec8-11aca59c5749",
+        "chatSessionId": "sess_b75780e9-ef88-4085-992b-1c9aaae7747b",
+        "timestamp": 1797049572547
+      }
+    ],
+    "4.10. Implement `buildTransactionItem(tx)`: create `.transaction-item` div with `data-id`; set `innerHTML` using `escapeHTML`, `formatCurrency`, category dot CSS class from `CATEGORIES`, and `relativeDate`; attach `.btn-delete` click listener that fades the row then calls `deleteTransaction` + `renderAll` + `showToast`": [
+      {
+        "executionId": "a0bf23c8-d997-4f8c-a6bd-91bbf071998a",
+        "chatSessionId": "sess_20c2b02f-4a77-44e2-b6a6-bd81e9b6b486",
+        "timestamp": 1797049591551
+      },
+      {
+        "executionId": "a0bf23c8-d997-4f8c-a6bd-91bbf071998a",
+        "chatSessionId": "sess_20c2b02f-4a77-44e2-b6a6-bd81e9b6b486",
+        "timestamp": 1797049642954
+      }
+    ]
+  }
+}

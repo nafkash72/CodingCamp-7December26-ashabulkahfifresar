@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense &amp; Budget Visualizer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4" defer></script>
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <header class="app-header">
+        <div class="header-brand">
+          <span class="header-icon">💰</span>
+          <div class="header-text">
+            <h1 class="header-title">Expense &amp; Budget Visualizer</h1>
+            <p class="header-subtitle">Track your daily spending</p>
+          </div>
+        </div>
+        <span id="header-date"></span>
+      </header>
+
+      <section class="balance-row">
+        <div class="balance-card">
+          <span class="balance-icon">💳</span>
+          <div class="balance-info">
+            <span class="label">Total Balance</span>
+            <span class="amount" id="total-balance">Rp 0</span>
+            <span class="sub">Current balance</span>
+          </div>
+        </div>
+        <div class="balance-card">
+          <span class="balance-icon">🛒</span>
+          <div class="balance-info">
+            <span class="label">Total Spent</span>
+            <span class="amount" id="total-spent">Rp 0</span>
+            <span class="sub">Total expenses</span>
+          </div>
+        </div>
+        <div class="balance-card">
+          <span class="balance-icon">📋</span>
+          <div class="balance-info">
+            <span class="label">Items</span>
+            <span class="amount" id="total-items">Rp 0</span>
+            <span class="sub" id="total-count">0 items</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="main-grid">
+        <!-- Left column: Input Form card -->
+        <div class="card">
+          <h2 class="card-title">Add Expense</h2>
+          <form id="transaction-form" novalidate>
+            <div class="form-group">
+              <label for="input-name">Item Name</label>
+              <input
+                id="input-name"
+                type="text"
+                class="form-control"
+                placeholder="e.g. Lunch, Bus ticket…"
+                maxlength="60"
+                autocomplete="off"
+              >
+              <span class="error-msg" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="input-amount">Amount (Rp)</label>
+              <input
+                id="input-amount"
+                type="number"
+                class="form-control"
+                placeholder="e.g. 25000"
+                min="1"
+                max="999999999"
+                step="1"
+              >
+              <span class="error-msg" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="input-category">Category</label>
+              <div class="select-wrapper">
+                <select id="input-category" class="form-control">
+                  <option value="">— Select a category —</option>
+                  <option value="Food">🍔 Food</option>
+                  <option value="Transport">🚌 Transport</option>
+                  <option value="Fun">🎮 Fun</option>
+                </select>
+              </div>
+              <span class="error-msg" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn-add">
+              <span>+ Add Expense</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right column: Transaction List and Chart cards -->
+        <div class="right-col">
+          <div class="card">
+            <div class="list-header">
+              <h2>Transactions</h2>
+              <span id="list-count" class="badge">0</span>
+            </div>
+            <div id="transaction-list" role="list">
+              <!-- transaction items rendered here by JS -->
+            </div>
+          </div>
+          <div class="card">
+            <h2 class="card-title">Spending by Category</h2>
+            <div class="chart-row">
+              <div id="chart-wrapper">
+                <canvas id="expense-chart"></canvas>
+              </div>
+              <div id="chart-no-data">
+                <span>No data yet — add an expense to see your chart.</span>
+              </div>
+              <div id="chart-legend"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="toast-container"></div>
+  </body>
+</html>
