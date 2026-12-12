@@ -374,6 +374,121 @@
         "chatSessionId": "sess_20c2b02f-4a77-44e2-b6a6-bd81e9b6b486",
         "timestamp": 1797049642954
       }
+    ],
+    "4.11. Implement `renderList()`: set `#list-count` text; show empty-state HTML if `transactions.length === 0`; otherwise build a `DocumentFragment` from `transactions` via `buildTransactionItem` and replace `#transaction-list` contents in one DOM operation": [
+      {
+        "executionId": "323d3087-9d44-4a2f-b5e1-194d9ff2ba56",
+        "chatSessionId": "sess_ee773520-7822-4a32-adda-5c67025685b0",
+        "timestamp": 1797061380123
+      },
+      {
+        "executionId": "323d3087-9d44-4a2f-b5e1-194d9ff2ba56",
+        "chatSessionId": "sess_ee773520-7822-4a32-adda-5c67025685b0",
+        "timestamp": 1797061422924
+      }
+    ],
+    "4.12. Implement `renderLegend(totals, grandTotal)`: clear `#chart-legend`; for each key in `CATEGORIES` create a `.legend-item` with `.legend-dot`, icon, name, `formatCurrency(val)`, and percentage string": [
+      {
+        "executionId": "464cbcf0-0a9d-4828-b1a5-e1662dc7e264",
+        "chatSessionId": "sess_6a22682f-de6f-40c9-82d2-9bda8dd117eb",
+        "timestamp": 1797061436989
+      },
+      {
+        "executionId": "464cbcf0-0a9d-4828-b1a5-e1662dc7e264",
+        "chatSessionId": "sess_6a22682f-de6f-40c9-82d2-9bda8dd117eb",
+        "timestamp": 1797061476024
+      }
+    ],
+    "4.13. Implement `renderChart()`: call `computeCategoryTotals` and `renderLegend`; if `grandTotal === 0` destroy `chartInstance`, show `#chart-no-data`, hide `#chart-wrapper`, and return; if `chartInstance` exists mutate its data and call `chart.update('active')`; otherwise create a new Chart.js doughnut instance with `cutout: '68%'`, custom tooltip using `formatCurrency`, and `legend.display: false`; guard with `typeof Chart !== 'undefined'`": [
+      {
+        "executionId": "d029eacc-5f0d-4a8e-ab8a-e8caf69bb360",
+        "chatSessionId": "sess_5146d515-7d6c-41d3-9294-39fed02cd448",
+        "timestamp": 1797061499217
+      },
+      {
+        "executionId": "d029eacc-5f0d-4a8e-ab8a-e8caf69bb360",
+        "chatSessionId": "sess_5146d515-7d6c-41d3-9294-39fed02cd448",
+        "timestamp": 1797061548327
+      }
+    ],
+    "4.14. Implement `renderAll()` calling `renderBalance()`, `renderList()`, `renderChart()` in sequence; implement `setHeaderDate()` writing `new Date()` formatted to `#header-date`": [
+      {
+        "executionId": "00742f18-34ca-4658-ad9e-45c1fe26f9ce",
+        "chatSessionId": "sess_81b51b84-ddeb-43ef-b13f-ef272e2f1c75",
+        "timestamp": 1797061563048
+      },
+      {
+        "executionId": "00742f18-34ca-4658-ad9e-45c1fe26f9ce",
+        "chatSessionId": "sess_81b51b84-ddeb-43ef-b13f-ef272e2f1c75",
+        "timestamp": 1797061621492
+      }
+    ],
+    "4.15. Implement `init()`: call `loadFromStorage()` and assign to `transactions`; call `setHeaderDate()` and `renderAll()`; attach `submit` listener on `#transaction-form` (validate → addTransaction → renderAll → showToast → `form.reset()` → `clearErrors()` → `inputName.focus()`); attach `input` listeners on the three form fields to call `clearErrors()` per field": [
+      {
+        "executionId": "27bcbf09-c1c7-461b-a370-1bc211a975a0",
+        "chatSessionId": "sess_c11424e1-945e-4642-83b9-b6a439414141",
+        "timestamp": 1797061645681
+      },
+      {
+        "executionId": "27bcbf09-c1c7-461b-a370-1bc211a975a0",
+        "chatSessionId": "sess_c11424e1-945e-4642-83b9-b6a439414141",
+        "timestamp": 1797061682532
+      }
+    ],
+    "4.16. Call `init()` at the bottom of `app.js` as the single entry point": [
+      {
+        "executionId": "3baebb79-f1fc-4769-b508-b5e54c1b5d93",
+        "chatSessionId": "sess_d10836b4-8c05-4116-b19a-a0ca64edaa5e",
+        "timestamp": 1797061701629
+      },
+      {
+        "executionId": "3baebb79-f1fc-4769-b508-b5e54c1b5d93",
+        "chatSessionId": "sess_d10836b4-8c05-4116-b19a-a0ca64edaa5e",
+        "timestamp": 1797061739632
+      }
+    ],
+    "4. Implement JavaScript in `js/app.js`": [
+      {
+        "executionId": "3baebb79-f1fc-4769-b508-b5e54c1b5d93",
+        "chatSessionId": "sess_d10836b4-8c05-4116-b19a-a0ca64edaa5e",
+        "timestamp": 1797061739714
+      }
+    ],
+    "5.1. Open `index.html` via `file://`; confirm no console errors, header date is correct, all three balance cards show Rp 0, the transaction list shows the empty-state message, and the chart shows the no-data placeholder": [
+      {
+        "executionId": "4135e98b-6061-4d0c-92ba-bcede5fee0fc",
+        "chatSessionId": "sess_131ef7b6-7ccc-463f-ac2e-91e38cdbd12d",
+        "timestamp": 1797061760167
+      },
+      {
+        "executionId": "4135e98b-6061-4d0c-92ba-bcede5fee0fc",
+        "chatSessionId": "sess_131ef7b6-7ccc-463f-ac2e-91e38cdbd12d",
+        "timestamp": 1797061879170
+      }
+    ],
+    "5.2. Submit the form with all fields empty; confirm three inline error messages appear and no transaction is created": [
+      {
+        "executionId": "4468505c-69b3-45b9-9270-f5ec44483e90",
+        "chatSessionId": "sess_26ad52bd-246f-4f5b-9c18-66c272179016",
+        "timestamp": 1797061907789
+      },
+      {
+        "executionId": "4468505c-69b3-45b9-9270-f5ec44483e90",
+        "chatSessionId": "sess_26ad52bd-246f-4f5b-9c18-66c272179016",
+        "timestamp": 1797062020810
+      }
+    ],
+    "5.3. Submit valid transactions for each of the three categories; confirm newest-first ordering, correct name/amount/category display, balance updates, and chart + legend updates after each addition": [
+      {
+        "executionId": "98e6d4bc-d262-4697-9959-46258eabebed",
+        "chatSessionId": "sess_3ce3a375-83dd-40dc-b74d-dc0e390e873d",
+        "timestamp": 1797062056584
+      },
+      {
+        "executionId": "98e6d4bc-d262-4697-9959-46258eabebed",
+        "chatSessionId": "sess_3ce3a375-83dd-40dc-b74d-dc0e390e873d",
+        "timestamp": 1797062116744
+      }
     ]
   }
 }

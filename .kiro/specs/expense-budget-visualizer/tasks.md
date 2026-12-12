@@ -50,7 +50,7 @@ Implement the Expense & Budget Visualizer as a vanilla HTML/CSS/JS single-page a
   - [x] 3.10. Add responsive media queries: collapse `.main-grid` to 1 column at ≤ 860 px; collapse `.balance-row`, `.chart-row`, and `.app-header` to 1 column at ≤ 600 px
     _Requirements: 7.2_
 
-- [ ] 4. Implement JavaScript in `js/app.js`
+- [x] 4. Implement JavaScript in `js/app.js`
   - [x] 4.1. Declare module-level constants: `STORAGE_KEY`, frozen `CATEGORIES` object (Food / Transport / Fun with `color`, `icon`, `cssClass`); declare `let transactions = []` and `let chartInstance = null`
     _Requirements: 6.1, 7.3_
   - [x] 4.2. Implement utility functions: `uid()`, `formatCurrency(amount)`, `relativeDate(isoString)`, `escapeHTML(str)`, `showToast(message, type)`
@@ -71,47 +71,47 @@ Implement the Expense & Budget Visualizer as a vanilla HTML/CSS/JS single-page a
     _Requirements: 3.1, 3.2, 3.3, 3.4_
   - [x] 4.10. Implement `buildTransactionItem(tx)`: create `.transaction-item` div with `data-id`; set `innerHTML` using `escapeHTML`, `formatCurrency`, category dot CSS class from `CATEGORIES`, and `relativeDate`; attach `.btn-delete` click listener that fades the row then calls `deleteTransaction` + `renderAll` + `showToast`
     _Requirements: 2.2, 2.4_
-  - [~] 4.11. Implement `renderList()`: set `#list-count` text; show empty-state HTML if `transactions.length === 0`; otherwise build a `DocumentFragment` from `transactions` via `buildTransactionItem` and replace `#transaction-list` contents in one DOM operation
+  - [x] 4.11. Implement `renderList()`: set `#list-count` text; show empty-state HTML if `transactions.length === 0`; otherwise build a `DocumentFragment` from `transactions` via `buildTransactionItem` and replace `#transaction-list` contents in one DOM operation
     _Requirements: 2.1, 2.2, 2.5_
-  - [~] 4.12. Implement `renderLegend(totals, grandTotal)`: clear `#chart-legend`; for each key in `CATEGORIES` create a `.legend-item` with `.legend-dot`, icon, name, `formatCurrency(val)`, and percentage string
+  - [x] 4.12. Implement `renderLegend(totals, grandTotal)`: clear `#chart-legend`; for each key in `CATEGORIES` create a `.legend-item` with `.legend-dot`, icon, name, `formatCurrency(val)`, and percentage string
     _Requirements: 4.5, 7.3_
-  - [~] 4.13. Implement `renderChart()`: call `computeCategoryTotals` and `renderLegend`; if `grandTotal === 0` destroy `chartInstance`, show `#chart-no-data`, hide `#chart-wrapper`, and return; if `chartInstance` exists mutate its data and call `chart.update('active')`; otherwise create a new Chart.js doughnut instance with `cutout: '68%'`, custom tooltip using `formatCurrency`, and `legend.display: false`; guard with `typeof Chart !== 'undefined'`
+  - [x] 4.13. Implement `renderChart()`: call `computeCategoryTotals` and `renderLegend`; if `grandTotal === 0` destroy `chartInstance`, show `#chart-no-data`, hide `#chart-wrapper`, and return; if `chartInstance` exists mutate its data and call `chart.update('active')`; otherwise create a new Chart.js doughnut instance with `cutout: '68%'`, custom tooltip using `formatCurrency`, and `legend.display: false`; guard with `typeof Chart !== 'undefined'`
     _Requirements: 4.1, 4.2, 4.3, 4.4_
-  - [~] 4.14. Implement `renderAll()` calling `renderBalance()`, `renderList()`, `renderChart()` in sequence; implement `setHeaderDate()` writing `new Date()` formatted to `#header-date`
+  - [x] 4.14. Implement `renderAll()` calling `renderBalance()`, `renderList()`, `renderChart()` in sequence; implement `setHeaderDate()` writing `new Date()` formatted to `#header-date`
     _Requirements: 3.2, 3.3, 4.2, 7.1_
-  - [~] 4.15. Implement `init()`: call `loadFromStorage()` and assign to `transactions`; call `setHeaderDate()` and `renderAll()`; attach `submit` listener on `#transaction-form` (validate → addTransaction → renderAll → showToast → `form.reset()` → `clearErrors()` → `inputName.focus()`); attach `input` listeners on the three form fields to call `clearErrors()` per field
+  - [x] 4.15. Implement `init()`: call `loadFromStorage()` and assign to `transactions`; call `setHeaderDate()` and `renderAll()`; attach `submit` listener on `#transaction-form` (validate → addTransaction → renderAll → showToast → `form.reset()` → `clearErrors()` → `inputName.focus()`); attach `input` listeners on the three form fields to call `clearErrors()` per field
     _Requirements: 1.2, 1.5, 1.6, 5.3_
-  - [~] 4.16. Call `init()` at the bottom of `app.js` as the single entry point
+  - [x] 4.16. Call `init()` at the bottom of `app.js` as the single entry point
     _Requirements: 6.1_
 
 - [ ] 5. Integration checkpoint — verify full user flow in-browser
-  - [~] 5.1. Open `index.html` via `file://`; confirm no console errors, header date is correct, all three balance cards show Rp 0, the transaction list shows the empty-state message, and the chart shows the no-data placeholder
+  - [x] 5.1. Open `index.html` via `file://`; confirm no console errors, header date is correct, all three balance cards show Rp 0, the transaction list shows the empty-state message, and the chart shows the no-data placeholder
     _Requirements: 3.4, 2.5, 4.3, 5.3, 6.4_
-  - [~] 5.2. Submit the form with all fields empty; confirm three inline error messages appear and no transaction is created
+  - [x] 5.2. Submit the form with all fields empty; confirm three inline error messages appear and no transaction is created
     _Requirements: 1.3_
-  - [~] 5.3. Submit valid transactions for each of the three categories; confirm newest-first ordering, correct name/amount/category display, balance updates, and chart + legend updates after each addition
+  - [x] 5.3. Submit valid transactions for each of the three categories; confirm newest-first ordering, correct name/amount/category display, balance updates, and chart + legend updates after each addition
     _Requirements: 1.2, 1.5, 2.1, 2.2, 3.2, 4.2, 4.5_
-  - [~] 5.4. Delete one transaction; confirm it disappears from the list, the balance decreases by the correct amount, and the chart updates
+  - [ ] 5.4. Delete one transaction; confirm it disappears from the list, the balance decreases by the correct amount, and the chart updates
     _Requirements: 2.4, 3.3, 4.2_
-  - [~] 5.5. Reload the page; confirm all previously saved transactions are restored and all UI sections reflect the saved state
+  - [ ] 5.5. Reload the page; confirm all previously saved transactions are restored and all UI sections reflect the saved state
     _Requirements: 5.3_
-  - [~] 5.6. Corrupt the LocalStorage value via DevTools; reload the page; confirm the app initialises with an empty list and no unhandled console errors
+  - [ ] 5.6. Corrupt the LocalStorage value via DevTools; reload the page; confirm the app initialises with an empty list and no unhandled console errors
     _Requirements: 5.4_
 
 - [ ] 6. Write property-based tests
-  - [~] 6.1. Write a property test for the Transaction List Ordering Invariant using fast-check: generate arrays of `n` arbitrary transaction objects (n = 0…50), call `addTransaction` for each, assert `transactions` array order equals reverse insertion order (min 100 iterations)
+  - [ ] 6.1. Write a property test for the Transaction List Ordering Invariant using fast-check: generate arrays of `n` arbitrary transaction objects (n = 0…50), call `addTransaction` for each, assert `transactions` array order equals reverse insertion order (min 100 iterations)
     _Requirements: 2.1_
-  - [~] 6.2. Write a property test for the Balance Sum Invariant using fast-check: generate a random transaction set and a random subset of IDs to delete, call `deleteTransaction` for each, assert `transactions.reduce((s,t)=>s+t.amount,0)` equals the expected remainder at every step (min 100 iterations)
+  - [ ] 6.2. Write a property test for the Balance Sum Invariant using fast-check: generate a random transaction set and a random subset of IDs to delete, call `deleteTransaction` for each, assert `transactions.reduce((s,t)=>s+t.amount,0)` equals the expected remainder at every step (min 100 iterations)
     _Requirements: 3.2, 3.3_
-  - [~] 6.3. Write a property test for the Chart Data Accuracy Invariant using fast-check: generate transaction sets with arbitrary category distributions, call `computeCategoryTotals`, compare each category total against an independent reference computation `transactions.filter(t=>t.category===c).reduce(...)` (min 100 iterations)
+  - [ ] 6.3. Write a property test for the Chart Data Accuracy Invariant using fast-check: generate transaction sets with arbitrary category distributions, call `computeCategoryTotals`, compare each category total against an independent reference computation `transactions.filter(t=>t.category===c).reduce(...)` (min 100 iterations)
     _Requirements: 4.1, 4.2_
 
 - [ ] 7. Cross-browser and responsive verification
-  - [~] 7.1. Test the full add/delete/persist flow in Chrome, Firefox, Edge, and Safari; confirm no layout breaks or JS errors
+  - [ ] 7.1. Test the full add/delete/persist flow in Chrome, Firefox, Edge, and Safari; confirm no layout breaks or JS errors
     _Requirements: 6.5_
-  - [~] 7.2. Resize the viewport to 360 px, 600 px, 860 px, and 1440 px; confirm layout collapses correctly at each breakpoint and all content remains usable
+  - [ ] 7.2. Resize the viewport to 360 px, 600 px, 860 px, and 1440 px; confirm layout collapses correctly at each breakpoint and all content remains usable
     _Requirements: 7.2_
-  - [~] 7.3. Confirm category colours in transaction list dots, chart segments, and legend dots all match `CATEGORIES` colour constants for Food, Transport, and Fun
+  - [ ] 7.3. Confirm category colours in transaction list dots, chart segments, and legend dots all match `CATEGORIES` colour constants for Food, Transport, and Fun
     _Requirements: 7.3_
 
 ## Notes

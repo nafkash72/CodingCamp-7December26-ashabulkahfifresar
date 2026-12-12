@@ -438,3 +438,348 @@ function buildTransactionItem(tx) {
 
   return item;
 }
+
+// ---------------------------------------------------------------------------
+// Render: Transaction List
+// ---------------------------------------------------------------------------
+
+/**
+ * renderList() → void
+ * Updates the transaction list section of the UI from the module-level
+ * `transactions` array (which is maintained in newest-first order via unshift).
+ *
+ * Steps:
+ *   1. Updates the #list-count badge to reflect the current item count.
+ *   2. When transactions.length === 0, replaces the list container contents
+ *      with an empty-state message (requirement 2.5).
+ *   3. Otherwise, builds a DocumentFragment by calling buildTransactionItem()
+ *      for each entry and replaces the list container's contents in one DOM
+ *      operation, minimising reflows (requirements 2.1, 2.2).
+ *
+ * The transactions array is already in newest-first order, so iterating it
+ * directly satisfies the "most recently added at top" invariant (requirement 2.1).
+ */
+function renderList() {
+  const listEl      = document.getElementById('transaction-list');
+  const listCountEl = document.getElementById('list-count');
+
+  if (!listEl) return;
+
+  const count = transactions.length;
+
+  // Update the badge count in the list header.
+  if (listCountEl) listCountEl.textContent = count;
+
+  // Empty state — no transactions yet.
+  if (count === 0) {
+    listEl.innerHTML = `
+      <div class="empty-state">
+        <span class="empty-state-icon">🧾</span>
+        <p class="empty-state-text">No expenses yet.</p>
+        <p class="empty-state-sub">Add your first expense using the form on the left.</p>
+      </div>
+    `;
+    return;
+  }
+
+  // Build all items off-DOM, then swap in one operation.
+  const fragment = document.createDocumentFragment();
+  transactions.forEach(tx => {
+    fragment.appendChild(buildTransactionItem(tx));
+  });
+
+  listEl.replaceChildren(fragment);
+}
+
+// ---------------------------------------------------------------------------
+// Render: Chart Legend
+// ---------------------------------------------------------------------------
+
+/**
+ * renderLegend(totals, grandTotal) → void
+ * Populates #chart-legend with one .legend-item per category.
+ *
+ * Each item contains:
+ *   <div class="legend-item">
+ *     <span class="legend-dot <cssClass>"></span>
+ *     <span class="legend-icon"><icon></span>
+ *     <span class="legend-name"><name></span>
+ *     <span class="legend-value"><formatCurrency(val)></span>
+ *     <span class="legend-pct"><percentage></span>
+ *   </div>
+ *
+ * When grandTotal === 0 every category shows "0%".
+ * All text written via innerHTML is escaped with escapeHTML.
+ *
+ * @param {{ Food: number, Transport: number, Fun: number }} totals
+ * @param {number} grandTotal
+ */
+function renderLegend(totals, grandTotal) {
+  const legendEl = document.getElementById('chart-legend');
+  if (!legendEl) return;
+
+  legendEl.innerHTML = '';
+
+  Object.keys(CATEGORIES).forEach(key => {
+    const cat = CATEGORIES[key];
+    const val = totals[key] || 0;
+    const pct = grandTotal > 0
+      ? Math.round((val / grandTotal) * 100) + '%'
+      : '0%';
+
+    const item = document.createElement('div');
+    item.className = 'legend-item';
+    item.innerHTML =
+      `<span class="legend-dot ${escapeHTML(cat.cssClass)}"></span>` +
+      `<span class="legend-icon">${escapeHTML(cat.icon)}</span>` +
+      `<span class="legend-name">${escapeHTML(key)}</span>` +
+      `<span class="legend-value">${escapeHTML(formatCurrency(val))}</span>` +
+      `<span class="legend-pct">${escapeHTML(pct)}</span>`;
+
+    legendEl.appendChild(item);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Render: Chart
+// ---------------------------------------------------------------------------
+
+/**
+ * renderChart() → void
+ * Creates or updates the Chart.js doughnut chart and its legend.
+ *
+ * Flow:
+ *   1. Compute per-category totals and grand total.
+ *   2. Always rebuild the legend (shows Rp 0 / 0% when empty).
+ *   3. If grandTotal === 0: destroy any existing chartInstance, show the
+ *      no-data placeholder, hide the canvas wrapper, and return early.
+ *   4. If chartInstance already exists: mutate its data array in-place and
+ *      call chart.update('active') — avoids flicker from destroy/recreate.
+ *   5. On first render with data: construct a new Chart.js doughnut instance.
+ *   6. Whenever data exists: hide #chart-no-data and show #chart-wrapper.
+ *
+ * The entire function is guarded with `typeof Chart !== 'undefined'` so it
+ * degrades gracefully when the CDN fails to load, satisfying requirement 4.4.
+ *
+ * Requirements: 4.1, 4.2, 4.3, 4.4
+ */
+function renderChart() {
+  // Guard: Chart.js may not have loaded (CDN failure, offline, etc.)
+  if (typeof Chart === 'undefined') {
+    return;
+  }
+
+  // ── 1. Compute totals ────────────────────────────────────────────────────
+  const totals     = computeCategoryTotals(transactions);
+  const grandTotal = Object.values(totals).reduce((sum, v) => sum + v, 0);
+
+  // ── 2. Rebuild legend (always, so percentages stay in sync) ─────────────
+  renderLegend(totals, grandTotal);
+
+  // ── Helper references ────────────────────────────────────────────────────
+  const noDataEl  = document.getElementById('chart-no-data');
+  const wrapperEl = document.getElementById('chart-wrapper');
+
+  // ── 3. No data: show placeholder, destroy stale instance ────────────────
+  if (grandTotal === 0) {
+    if (chartInstance) {
+      chartInstance.destroy();
+      chartInstance = null;
+    }
+    if (noDataEl)  noDataEl.style.display  = '';    // restore default display
+    if (wrapperEl) wrapperEl.style.display = 'none';
+    return;
+  }
+
+  // ── Data values in CATEGORIES key order (Food → Transport → Fun) ─────────
+  const dataValues = Object.keys(CATEGORIES).map(key => totals[key] || 0);
+
+  // ── 4. Update existing instance in-place ─────────────────────────────────
+  if (chartInstance) {
+    chartInstance.data.datasets[0].data = dataValues;
+    chartInstance.update('active');
+
+    if (noDataEl)  noDataEl.style.display  = 'none';
+    if (wrapperEl) wrapperEl.style.display = '';
+    return;
+  }
+
+  // ── 5. First render with data: create a new Chart instance ───────────────
+  const canvas = document.getElementById('expense-chart');
+  if (!canvas) return;
+
+  chartInstance = new Chart(canvas, {
+    type: 'doughnut',
+
+    data: {
+      labels:   Object.keys(CATEGORIES),
+      datasets: [{
+        data:            dataValues,
+        backgroundColor: Object.values(CATEGORIES).map(cat => cat.color),
+        borderWidth:     0,
+        hoverOffset:     8,
+      }],
+    },
+
+    options: {
+      cutout: '68%',
+
+      plugins: {
+        legend: {
+          display: false,   // custom legend rendered by renderLegend()
+        },
+
+        tooltip: {
+          callbacks: {
+            /**
+             * label(context) → string
+             * Overrides Chart.js's default label to show the category name
+             * and the amount formatted as a Rupiah string.
+             */
+            label(context) {
+              const label  = context.label || '';
+              const value  = context.parsed;
+              return ` ${label}: ${formatCurrency(value)}`;
+            },
+          },
+        },
+      },
+    },
+  });
+
+  // ── 6. Show canvas, hide placeholder ─────────────────────────────────────
+  if (noDataEl)  noDataEl.style.display  = 'none';
+  if (wrapperEl) wrapperEl.style.display = '';
+}
+
+// ---------------------------------------------------------------------------
+// Render: Header Date
+// ---------------------------------------------------------------------------
+
+/**
+ * setHeaderDate() → void
+ * Writes the current date, formatted as a human-readable locale string, into
+ * the #header-date DOM element. Called once from init() on page load.
+ *
+ * Format: 'Sunday, 7 December 2025' (weekday + day + month name + year).
+ * Uses the browser's built-in Intl/toLocaleDateString with 'en-GB' locale so
+ * the output is consistent and matches the app's language style (requirement 7.1).
+ *
+ * The element is updated only when found in the DOM, so the function is safe
+ * to call even during unit tests where the full page is not present.
+ */
+function setHeaderDate() {
+  const el = document.getElementById('header-date');
+  if (!el) return;
+
+  const now = new Date();
+  el.textContent = now.toLocaleDateString('en-GB', {
+    weekday: 'long',
+    day:     'numeric',
+    month:   'long',
+    year:    'numeric',
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Render: Full Re-render Coordinator
+// ---------------------------------------------------------------------------
+
+/**
+ * renderAll() → void
+ * Top-level render coordinator. Called after every state mutation (add or
+ * delete) to synchronously update all UI regions from the current
+ * `transactions` array.
+ *
+ * Execution order is significant:
+ *   1. renderBalance() — recomputes and displays the grand total and item count
+ *      (requirements 3.2, 3.3).
+ *   2. renderList()    — rebuilds the transaction list in newest-first order
+ *      (requirement 2.1).
+ *   3. renderChart()   — creates or updates the doughnut chart and legend with
+ *      the latest per-category sums (requirements 4.1, 4.2).
+ *
+ * Full re-render on every mutation eliminates synchronisation bugs at the cost
+ * of a full DOM pass, which is acceptable for the data volumes involved
+ * (design decision noted in the Overview).
+ */
+function renderAll() {
+  renderBalance();
+  renderList();
+  renderChart();
+}
+
+// ---------------------------------------------------------------------------
+// Initialisation
+// ---------------------------------------------------------------------------
+
+/**
+ * init() → void
+ * Application entry point. Called once when the page loads (from task 4.16).
+ *
+ * Steps:
+ *   1. Hydrate the module-level `transactions` array from LocalStorage
+ *      (satisfying requirement 5.3 — data survives a page reload).
+ *   2. Write the current date into #header-date (requirement 7.1).
+ *   3. Render all UI regions from the loaded state.
+ *   4. Attach the form submit handler (requirements 1.2, 1.5):
+ *        • Validate fields; abort if invalid (requirement 1.3).
+ *        • Build and store the new transaction.
+ *        • Re-render, notify with a toast, reset the form, clear errors,
+ *          and return focus to #input-name so the user can add another
+ *          entry without touching the mouse.
+ *   5. Attach per-field `input` listeners that clear errors as the user
+ *      types, satisfying requirement 1.6 (errors dismiss on correction).
+ */
+function init() {
+  // ── 1. Load persisted state ───────────────────────────────────────────────
+  transactions = loadFromStorage();
+
+  // ── 2 & 3. Render initial UI ──────────────────────────────────────────────
+  setHeaderDate();
+  renderAll();
+
+  // ── 4. Form submit handler ────────────────────────────────────────────────
+  const form          = document.getElementById('transaction-form');
+  const inputName     = document.getElementById('input-name');
+  const inputAmount   = document.getElementById('input-amount');
+  const inputCategory = document.getElementById('input-category');
+
+  if (form) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      // Validate first; bail out if any field fails.
+      if (!validateForm()) return;
+
+      // Read field values (amount is left as a string; addTransaction coerces it).
+      const name     = inputName.value.trim();
+      const amount   = inputAmount.value.trim();
+      const category = inputCategory.value.trim();
+
+      // Persist and update state.
+      addTransaction(name, amount, category);
+      renderAll();
+
+      // User feedback.
+      showToast('Transaction added!', 'success');
+
+      // Reset the form to blank and tidy up error styling.
+      form.reset();
+      clearErrors();
+
+      // Return focus so the user can type the next entry immediately.
+      if (inputName) inputName.focus();
+    });
+  }
+
+  // ── 5. Per-field input listeners — dismiss errors as the user corrects ────
+  if (inputName)     inputName.addEventListener('input',    () => clearErrors());
+  if (inputAmount)   inputAmount.addEventListener('input',  () => clearErrors());
+  if (inputCategory) inputCategory.addEventListener('change', () => clearErrors());
+}
+
+// ---------------------------------------------------------------------------
+// Entry point
+// ---------------------------------------------------------------------------
+init();
